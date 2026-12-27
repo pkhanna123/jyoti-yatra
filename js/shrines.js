@@ -171,7 +171,7 @@ export class Shrines {
       s.lamps.forEach((l, k) => { l.material.opacity = L * (0.75 + 0.25 * Math.sin(t * 9 + k * 2)); });
     });
     if (best) { this.light.position.set(best.p.x, best.p.y + 4.6, best.p.z + 3.6); this.light.color.set(best.p.act.color); this.light.intensity = 26 * best.f + 7; }
-    else { const h = Math.hypot(cam.x - HOME.x, cam.z - HOME.z) < 90 ? 1 : 0; this.light.position.set(HOME.x + 2, HOME.y + 7.5, HOME.z + 8); this.light.color.set('#ffb066'); this.light.intensity = h * lerp(170, 0, night) * 1; }
+    else { const h = Math.hypot(cam.x - HOME.x, cam.z - HOME.z) < 90 ? 1 : 0; this.light.position.set(HOME.x + 2, HOME.y + 7.5, HOME.z + 8); this.light.color.set('#ffb066'); this.light.intensity = h * lerp(85, 0, night); }
     this.homeLamps.forEach(({ s, n }) => { const on = this.list[n].target; s.material.opacity = on ? 0.85 + 0.15 * Math.sin(t * 6 + n) : 0.08; s.scale.setScalar(on ? 1.8 : 1); });
     this.star.children[0].material.rotation = t * 0.06; this.star.scale.setScalar(1 + 0.05 * Math.sin(t * 1.5));
   }
