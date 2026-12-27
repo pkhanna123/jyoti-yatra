@@ -19,7 +19,7 @@ export class Inner {
   start(act, lang, done) {
     const d = act[lang], dpr = Math.min(2, devicePixelRatio || 1); const fit = () => { this.W = innerWidth; this.H = innerHeight; this.cv.width = this.W * dpr; this.cv.height = this.H * dpr; this.g.setTransform(dpr, 0, 0, dpr, 0, 0); }; fit(); this.fit = fit; addEventListener('resize', fit);
     this.act = act; this.d = d; this.lang = lang; this.t = 0; this.sparks = []; this.hint = ''; this.hintT = 0; this.R = rng(act.id.length * 97 + act.mins); this.p.x = this.W / 2; this.p.y = this.H * 0.8; this.p.on = false; this.tap = null; this.finished = 0; this.done = done;
-    this.run = this[act.game](d); this.last = performance.now(); const loop = (n) => { if (!this.run) return; const dt = Math.min(0.05, (n - this.last) / 1000); this.last = n; this.frame(dt); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    this.run = this[act.game](d); this.last = performance.now(); const loop = (n) => { if (!this.run) return; const dt = clamp((n - this.last) / 1000, 0, 0.05); this.last = n; this.frame(dt); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   }
   stop() { this.run = null; removeEventListener('resize', this.fit); this.g.clearRect(0, 0, this.W, this.H); }
   say(s, t = 1.8) { this.hint = s; this.hintT = t; }

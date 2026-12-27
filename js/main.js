@@ -138,7 +138,8 @@ class Game {
 
   // ---------- frame ----------
   frame(now) {
-    const raw = (now - this.last) / 1000; this.last = now; const dt = Math.min(0.05, raw); this.t += Math.min(0.25, raw); if (this.mode !== 'title' && !document.hidden) { this.slow = lerp(this.slow, raw > 0.036 ? 1 : 0, 0.01); if (this.slow > 0.75 && this.r.getPixelRatio() > 0.8) { this.r.setPixelRatio(Math.max(0.75, this.r.getPixelRatio() * 0.8)); this.resize(); this.slow = 0; } }
+    const raw = Math.max(0, (now - this.last) / 1000); this.last = now; // the first frame can be stamped before the start time
+    const dt = Math.min(0.05, raw); this.t += Math.min(0.25, raw); if (this.mode !== 'title' && !document.hidden) { this.slow = lerp(this.slow, raw > 0.036 ? 1 : 0, 0.01); if (this.slow > 0.75 && this.r.getPixelRatio() > 0.8) { this.r.setPixelRatio(Math.max(0.75, this.r.getPixelRatio() * 0.8)); this.resize(); this.slow = 0; } }
     this.step(dt); this.r.toneMappingExposure = this.world.exposure; if (this.comp) this.comp.render(); else this.r.render(this.scene, this.cam);
   }
   step(dt) {

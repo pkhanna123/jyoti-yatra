@@ -34,6 +34,9 @@ export async function challenge(a) {
   }
 }
 async function sit(speed) { await until(() => $('#sheet [data-s="120"]'), 9000, 'length choice'); click('[data-s="120"]'); await until(() => G.mode === 'med'); W.stage = 'med'; W.fast = speed; }
+export function early() { // a frame stamped before the last one must not throw anyone into the sky
+  const y = G.compPos.y; G.frame(G.last - 5000); G.last = performance.now(); if (Math.abs(G.compPos.y - y) > 1) throw new Error(`companion jumped to ${G.compPos.y}`); return true;
+}
 export async function begin(voice = false) { save.voice = G.sound.voice = voice; click('.go'); await w(300); while (text()) { click('.go'); await w(250); } W.stage = 'walk'; }
 export async function learn(speed = 0.5) { const h = G.shr.home.learn; G.pos.set(h.x, h.y, h.z + 3.4); await w(400); await key('KeyE'); await sit(speed); await until(() => $('#sheet .opts')); W.fast = 0; for (const q of T('lq')) { click(`[data-i="${q[2]}"]`); await w(850); } }
 export async function act(i, speed = 0.5) {
