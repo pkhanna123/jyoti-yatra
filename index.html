@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jyoti Yatra: 18 Jyotirlinga Rajyoga Game</title>
+<meta name="description" content="A 3D browser journey to 18 Jyotirlingas. Walk as a brother or a sister, learn Rajyoga meditation step by step, and keep a daily Murli study. English and Hindi.">
+<meta name="theme-color" content="#1a1430">
+<meta property="og:title" content="Jyoti Yatra: 18 Jyotirlinga Rajyoga Game">
+<meta property="og:description" content="Walk to 18 lights, learn Rajyoga, and turn the night into a golden dawn. Free, in English and Hindi.">
+<meta property="og:image" content="https://pkhanna123.github.io/jyoti-yatra/docs/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1430'/%3E%3Cellipse cx='32' cy='32' rx='13' ry='20' fill='%23ff8a3c'/%3E%3Cellipse cx='32' cy='32' rx='7' ry='12' fill='%23ffe2a6'/%3E%3Ccircle cx='32' cy='32' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="view" aria-label="3D world"></canvas>
+<canvas id="inner" hidden aria-label="Inner challenge"></canvas>
+<div id="veil"></div>
+
+<div id="hud" hidden>
+  <div id="peace"><span id="peaceL"></span><i><b></b></i></div>
+  <div id="goal"><span id="goalK"></span><strong id="goalN"></strong><em id="goalD"></em><svg id="needle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 19 20 12 16 5 20Z" fill="currentColor"/></svg></div>
+  <nav id="menu"><button data-open="map"></button><button data-open="murli"></button><button data-open="how"></button><button data-open="settings"></button></nav>
+  <div id="mala" role="img"></div>
+  <button id="prompt" hidden></button>
+  <div id="keys"></div>
+  <div id="touch"><div id="stick"><i></i></div><div id="tb"><button data-k="om"></button><button data-k="fly"></button><button data-k="sit"></button><button data-k="up" class="fl">▲</button><button data-k="dn" class="fl">▼</button></div></div>
+</div>
+
+<div id="med" hidden>
+  <div id="medTop"><span id="medStage"></span><div id="medBar"><i></i></div></div>
+  <p id="medLine" aria-live="polite"></p>
+  <div id="medBtns"><button id="medWander" class="ghost"></button><button id="medEnd" class="ghost"></button></div>
+</div>
+
+<div id="chBar" hidden><p id="chTask"></p><button id="chSkip" class="ghost"></button></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="panel" hidden role="dialog" aria-modal="true"><div id="sheet"></div></div>
+<div id="load"><i></i><p>Lighting the lamps… · दीप जलाए जा रहे हैं…</p><noscript>This game needs JavaScript.</noscript></div>
+<script>window.addEventListener('error',function(e){if(!window.__ready){var p=document.querySelector('#load p');if(p)p.textContent=location.protocol==='file:'?'Please open this game through a web server or the live link. See README.':'Could not start: '+(e.message||'a file did not load');}},true);</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
